@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: bronze_date #  Must match the filename of a model -- including case sensitivity.
+    config:
+      materialized: view
+
+  - name: bronze_product
+    config:
+      materialized: view
+
+  - name: bronze_sles
+    columns:
+      - name: sales_id
+        tests:
+          - not_null
+          - unique
+      - name: gross_amount
+        data_tests:
+          - generic_non_negative
+
+  - name: bronze_store
+    columns:
+      - name: store_sk
+        tests:
+          - not_null
+          - unique
+      - name: store_name
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Megamart Manhattan', 'Megamart Brooklyn', 'Megamart Austin', 'Megamart San Jose', 'Megamart Toronto']
+              config:
+                severity: warn    
+ 
+ 
